@@ -1,0 +1,114 @@
+{
+  "name": "Asif Shahriar",
+  "title": "Software Engineer",
+  "location": "Dhaka, Bangladesh",
+  "email": "asif.qubit@gmail.com",
+  "github": "https://github.com/as-shahriar",
+  "linkedin": "https://www.linkedin.com/in/asif-se/",
+  "description": "Asif Shahriar is a software engineer in Dhaka with 6+ years of experience building web applications with React, TypeScript, and Python.",
+  "about": [
+    "I’m a software engineer with 6+ years of experience building web applications. I enjoy finding the steps people repeat every day and turning them into a single, well-designed action.",
+    "I work mainly with React and TypeScript on the frontend and Python and Django on the backend. I care about the details that help people use software with confidence, like showing exactly which records a bulk edit will affect before they confirm it."
+  ],
+  "experience": [
+    {
+      "company": "IdeaScale",
+      "website": "https://ideascale.com/",
+      "logo": "ideascale.png",
+      "role": "Software Engineer",
+      "type": "Full-time",
+      "start": "2022-08",
+      "dates": "Aug 2022 – Present",
+      "location": "Bangladesh · On-site",
+      "highlights": [
+        "Built tools for moderators to filter, review, and verify translations in bulk across ideas and comments.",
+        "Separated API data from UI logic with typed Protocol Buffer mappings and reusable React hooks for fetching and updating translations.",
+        "Added permission checks, read-only views, and confirmation prompts to help reviewers avoid unintended changes.",
+        "Added container image scanning to GitHub Actions and maintained Helm configuration for local development."
+      ]
+    },
+    {
+      "company": "Astha.IT",
+      "website": "https://www.asthait.com/",
+      "logo": "astha.jpg",
+      "duration": "1 yr 8 mos",
+      "location": "Dhaka, Bangladesh",
+      "roles": [
+        {
+          "role": "Software Engineer II",
+          "type": "Full-time",
+          "dates": "May 2022 – Jul 2022",
+          "duration": "3 mos"
+        },
+        {
+          "role": "Software Engineer I",
+          "type": "Full-time",
+          "dates": "Feb 2021 – Apr 2022",
+          "duration": "1 yr 3 mos"
+        },
+        {
+          "role": "Software Engineer",
+          "type": "Internship",
+          "dates": "Dec 2020 – Jan 2021",
+          "duration": "2 mos"
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend",
+      "items": ["React", "TypeScript", "JavaScript", "TanStack Query", "Sass", "Vite", "i18next"]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": ["Python", "Django", "Flask", "Django REST Framework", "MySQL", "Protocol Buffers", "ConnectRPC"]
+    },
+    {
+      "category": "Tools & delivery",
+      "items": ["Git", "GitHub Actions", "Docker", "Helm", "Gradle", "Linux"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Zenplayer",
+      "url": "https://github.com/as-shahriar/zenplayer",
+      "description": "A desktop video player that remembers where you stopped watching so you can resume playback later.",
+      "stack": "Electron · React · Vite"
+    },
+    {
+      "name": "TourDay",
+      "url": "https://github.com/as-shahriar/TourDay",
+      "description": "A travel journal that maps past trips, pairs photos with stories, and lets groups track shared expenses for upcoming events.",
+      "stack": "Python · Django REST Framework"
+    },
+    {
+      "name": "Bug Binder",
+      "url": "https://github.com/as-shahriar/bug-binder",
+      "description": "An issue tracker with public reporting links. Teams can collect bug reports and assign them to developers. Built for HarvardX’s CS50 Web Programming course.",
+      "stack": "Python · Django"
+    }
+  ],
+  "education": {
+    "school": "Daffodil International University",
+    "degree": "B.Sc. in Computer Science and Engineering",
+    "dates": "2017 – 2020"
+  },
+  "certificates": [
+    {
+      "name": "IT Automation with Python",
+      "provider": "Google · Coursera",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/RNPBQ9LKNK62"
+    },
+    {
+      "name": "IT Support",
+      "provider": "Google · Coursera",
+      "url": "https://www.coursera.org/account/accomplishments/professional-cert/N7L8TCWUQFYD"
+    },
+    {
+      "name": "CS50’s Web Programming with Python and JavaScript",
+      "provider": "HarvardX · edX",
+      "url": "https://courses.edx.org/certificates/fa1ed83ecfa7437ab14a9eb19ea8cf56"
+    }
+  ]
+}
