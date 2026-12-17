@@ -36,22 +36,25 @@
 {{#*inline "icon"}}<svg aria-hidden="true" class="{{id}}{{#if extraClass}} {{extraClass}}{{/if}}"><use href="#{{id}}"/></svg>{{/inline}}
     <header class="bar">
       <div class="wrap">
-        <a class="brand" href="#overview" target="_blank" rel="noopener noreferrer"><img src="assets/icon/as.svg" alt="">{{name}}</a>
+        <a class="brand" href="#overview"><img src="assets/icon/as.svg" alt="">{{name}}</a>
         <nav aria-label="Résumé">
-          <a href="#overview" target="_blank" rel="noopener noreferrer" aria-current="location">Overview</a>
-          <a href="#experience" target="_blank" rel="noopener noreferrer">Experience</a>
-          <a href="#projects" target="_blank" rel="noopener noreferrer">Projects</a>
-          <a href="#education" target="_blank" rel="noopener noreferrer">Education</a>
+          <a href="#overview" aria-current="location">Overview</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
         </nav>
-        <div class="theme">
-          <svg aria-hidden="true"><use href="#monitor"/></svg>
-          <select aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-          {{> icon id="down"}}
-        </div>
+        <details class="theme">
+          <summary>
+            <svg aria-hidden="true"><use href="#monitor"/></svg>
+            <span>System</span>
+            {{> icon id="down"}}
+          </summary>
+          <div class="theme-options" role="group" aria-label="Color theme">
+            <button type="button" data-value="system">{{> icon id="monitor"}}System{{> icon id="check"}}</button>
+            <button type="button" data-value="light">{{> icon id="sun"}}Light</button>
+            <button type="button" data-value="dark">{{> icon id="moon"}}Dark</button>
+          </div>
+        </details>
       </div>
     </header>
 

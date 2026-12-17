@@ -81,8 +81,7 @@ svg {
 }
 h2 svg { width: 1.45rem; height: 1.45rem; color: var(--accent); }
 a { color: inherit; text-decoration: none; }
-button, select { font: inherit; color: inherit; cursor: pointer; }
-button { padding: 0; background: none; border: none; }
+button { font: inherit; color: inherit; cursor: pointer; padding: 0; background: none; border: none; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 a:hover, button:hover { color: var(--accent); }
 .print-only { display: none; }
@@ -95,7 +94,7 @@ a:hover, button:hover { color: var(--accent); }
   background: var(--card);
   border-bottom: 1px solid var(--line);
 }
-.bar .wrap, .brand, nav, .theme, .button, .actions, .meta, .meta span {
+.bar .wrap, .brand, nav, .button, .actions, .meta, .meta span {
   display: flex;
   align-items: center;
 }
@@ -128,16 +127,42 @@ nav [aria-current] {
   font-size: .875rem;
   font-weight: 550;
   color: var(--body);
-  svg { position: absolute; pointer-events: none; left: .75rem; width: 1.1rem; }
-  svg:last-child { left: auto; right: .55rem; width: 1rem; }
+  svg { width: 1.125rem; height: 1.125rem; }
+  summary, button {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: 0 .75rem;
+    border-radius: .6rem;
+    cursor: pointer;
+    &:hover { background: var(--tag); }
+  }
+  summary {
+    min-height: 2.5rem;
+    width: 7.75rem;
+    border: 1px solid var(--line);
+    list-style: none;
+    &::-webkit-details-marker { display: none; }
+  }
+  .down, .check { margin-left: auto; width: 1rem; }
+  &[open] summary { color: var(--accent); border-color: var(--accent); }
+  &[open] .down { transform: rotate(180deg); }
 }
-select {
-  border-radius: .6rem;
+.theme-options {
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  display: grid;
+  gap: .125rem;
+  width: 11rem;
+  padding: .375rem;
+  border-radius: .9rem;
   border: 1px solid var(--line);
   background: var(--card);
-  padding: .43rem 1.85rem .43rem 2.25rem;
-  appearance: none;
-  &:hover { background: var(--tag); }
+  box-shadow: 0 8px 24px #0b1a3324, 0 2px 5px #0b1a330d;
+  button { min-height: 2.75rem; }
+  button:focus-visible { outline-offset: -2px; }
+  [aria-pressed="true"] { background: var(--tint); color: var(--accent); font-weight: 650; }
 }
 
 .card {
@@ -324,7 +349,8 @@ select {
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  a, button, select { transition: color .15s, background-color .15s; }
+  a, button, summary { transition: color .15s, background-color .15s; }
+  .down { transition: transform .15s; }
 }
 @media screen and (max-width: 65rem) {
   :root { --pad: 1.25rem; --gap: 1rem; }

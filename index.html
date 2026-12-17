@@ -37,6 +37,7 @@
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
   <symbol id="work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0m-10 1v2"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
@@ -56,21 +57,24 @@
 
     <header class="bar">
       <div class="wrap">
-        <a class="brand" href="#overview" target="_blank" rel="noopener noreferrer"><img src="assets/icon/as.svg" alt="">Asif Shahriar</a>
+        <a class="brand" href="#overview"><img src="assets/icon/as.svg" alt="">Asif Shahriar</a>
         <nav aria-label="Résumé">
-          <a href="#overview" target="_blank" rel="noopener noreferrer" aria-current="location">Overview</a>
-          <a href="#experience" target="_blank" rel="noopener noreferrer">Experience</a>
-          <a href="#projects" target="_blank" rel="noopener noreferrer">Projects</a>
-          <a href="#education" target="_blank" rel="noopener noreferrer">Education</a>
+          <a href="#overview" aria-current="location">Overview</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
         </nav>
-        <div class="theme">
-          <svg aria-hidden="true"><use href="#monitor"/></svg>
-          <select aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-          <svg aria-hidden="true" class="down"><use href="#down"/></svg>        </div>
+        <details class="theme">
+          <summary>
+            <svg aria-hidden="true"><use href="#monitor"/></svg>
+            <span>System</span>
+            <svg aria-hidden="true" class="down"><use href="#down"/></svg>          </summary>
+          <div class="theme-options" role="group" aria-label="Color theme">
+            <button type="button" data-value="system"><svg aria-hidden="true" class="monitor"><use href="#monitor"/></svg>System<svg aria-hidden="true" class="check"><use href="#check"/></svg></button>
+            <button type="button" data-value="light"><svg aria-hidden="true" class="sun"><use href="#sun"/></svg>Light</button>
+            <button type="button" data-value="dark"><svg aria-hidden="true" class="moon"><use href="#moon"/></svg>Dark</button>
+          </div>
+        </details>
       </div>
     </header>
 

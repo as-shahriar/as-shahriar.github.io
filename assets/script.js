@@ -1,19 +1,54 @@
-const theme = document.querySelector(".theme select");
-const themeIcon = document.querySelector(".theme use");
-const icons = { system: "monitor", light: "sun", dark: "moon" };
+const theme = document.querySelector(".theme");
+const trigger = theme.querySelector("summary");
+const checkmark = theme.querySelector(".check");
+const options = Array.from(theme.querySelectorAll("button"));
 
-function updateTheme() {
-  document.documentElement.dataset.theme = theme.value;
-  themeIcon.setAttribute("href", "#" + icons[theme.value]);
+function updateTheme(value) {
+  document.documentElement.dataset.theme = value;
+  for (const option of options) {
+    const selected = option.dataset.value === value;
+    option.setAttribute("aria-pressed", selected);
+    if (selected) {
+      option.append(checkmark);
+      trigger.querySelector("use").setAttribute("href", option.querySelector("use").getAttribute("href"));
+      trigger.querySelector("span").textContent = option.textContent;
+      trigger.setAttribute("aria-label", "Color theme: " + option.textContent);
+    }
+  }
 }
 
-theme.value = document.documentElement.dataset.theme || "system";
-updateTheme();
-theme.addEventListener("change", () => {
-  updateTheme();
-  try {
-    localStorage.setItem("appearance", theme.value);
-  } catch {}
+function closeTheme() {
+  theme.open = false;
+  trigger.focus();
+}
+
+updateTheme(document.documentElement.dataset.theme || "system");
+for (const option of options) {
+  option.addEventListener("click", () => {
+    updateTheme(option.dataset.value);
+    closeTheme();
+    try {
+      localStorage.setItem("appearance", option.dataset.value);
+    } catch {}
+  });
+}
+
+theme.addEventListener("keydown", event => {
+  if (event.key === "Escape" && theme.open) closeTheme();
+  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+  event.preventDefault();
+  theme.open = true;
+  const index = options.indexOf(event.target);
+  const step = event.key === "ArrowDown" ? 1 : -1;
+  const next = index < 0 ? options.findIndex(option => option.ariaPressed === "true")
+    : (index + step + options.length) % options.length;
+  options[next].focus();
+});
+document.addEventListener("click", event => {
+  if (!theme.contains(event.target)) theme.open = false;
+});
+theme.addEventListener("focusout", event => {
+  if (event.relatedTarget && !theme.contains(event.relatedTarget)) theme.open = false;
 });
 
 const email = document.querySelector(".email a");
