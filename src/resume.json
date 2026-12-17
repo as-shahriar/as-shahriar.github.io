@@ -22,7 +22,7 @@
       "location": "Bangladesh · On-site",
       "highlights": [
         "Built tools for moderators to filter, review, and verify translations in bulk across ideas and comments.",
-        "Separated API data from UI logic with typed Protocol Buffer mappings and reusable React hooks for fetching and updating translations.",
+        "Separated API calls from UI logic with reusable React hooks for fetching and updating translations.",
         "Added permission checks, read-only views, and confirmation prompts to help reviewers avoid unintended changes.",
         "Added container image scanning to GitHub Actions and maintained Helm configuration for local development."
       ]
@@ -58,11 +58,11 @@
   "skills": [
     {
       "category": "Frontend",
-      "items": ["React", "TypeScript", "JavaScript", "TanStack Query", "Sass", "Vite", "i18next"]
+      "items": ["React", "TypeScript", "JavaScript", "TanStack Query", "Sass", "Vite"]
     },
     {
       "category": "Backend & APIs",
-      "items": ["Python", "Django", "Flask", "Django REST Framework", "MySQL", "Protocol Buffers", "ConnectRPC"]
+      "items": ["Python", "Django", "Flask", "Django REST Framework", "MySQL"]
     },
     {
       "category": "Tools & delivery",
